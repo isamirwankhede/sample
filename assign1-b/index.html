@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>User Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        form {
+            width: 300px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>User Registration Form</h2>
+
+    <form id="registerForm">
+
+        <input type="text" id="name" placeholder="Enter Name" required>
+
+        <input type="email" id="email" placeholder="Enter Email" required>
+
+        <input type="password" id="password" placeholder="Enter Password" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <br>
+
+    <a href="data.html">View Registered Users</a>
+
+    <script>
+
+        document.getElementById("registerForm").addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            // Get form data
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            let user = {
+                name: name,
+                email: email,
+                password: password
+            };
+
+            // Get existing data from localStorage
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            // Push new user
+            users.push(user);
+
+            // Store again
+            localStorage.setItem("users", JSON.stringify(users));
+
+            // AJAX POST Request
+            let xhr = new XMLHttpRequest();
+
+            xhr.open("POST", "https://jsonplaceholder.typicode.com/posts", true);
+
+            xhr.setRequestHeader("Content-Type", "application/json");
+
+            xhr.onload = function () {
+                if (xhr.status == 201) {
+                    alert("Registration Successful");
+                }
+            };
+
+            xhr.send(JSON.stringify(user));
+
+            // Clear form
+            document.getElementById("registerForm").reset();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
